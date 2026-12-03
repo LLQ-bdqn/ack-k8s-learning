@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginxlearn
+  namespace: default
+  labels:
+    app: nginxlearn
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginxlearn
+  template:
+    metadata:
+      labels:
+        app: nginxlearn
+    spec:
+      containers:
+        - name: nginx
+          image: ghcr.io/YOUR_GITHUB_USER/nginxlearn:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi

@@ -1,0 +1,40 @@
+name: Terraform Plan
+
+on:
+  pull_request:
+    paths:
+      - 'infra/**'
+      - '.github/workflows/terraform-plan.yml'
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    env:
+      ALICLOUD_ACCESS_KEY: ${{ secrets.ALICLOUD_ACCESS_KEY }}
+      ALICLOUD_SECRET_KEY: ${{ secrets.ALICLOUD_SECRET_KEY }}
+      ALICLOUD_REGION: ${{ secrets.ALICLOUD_REGION }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Format check
+        working-directory: infra
+        run: terraform fmt -check -recursive
+
+      - name: Init with remote state
+        working-directory: infra
+        run: |
+          terraform init \
+            -backend-config=bucket=${{ secrets.TF_STATE_BUCKET }} \
+            -backend-config=region=${{ secrets.ALICLOUD_REGION }}
+
+      - name: Validate
+        working-directory: infra
+        run: terraform validate
+
+      - name: Plan
+        working-directory: infra
+        run: terraform plan -input=false

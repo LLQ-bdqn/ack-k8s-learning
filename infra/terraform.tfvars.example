@@ -1,0 +1,11 @@
+region_id    = "cn-hangzhou"
+cluster_name = "ack-learn"
+
+# 留空使用 ACK 当前最新稳定版
+# kubernetes_version = ""
+
+# 留空自动选择 2 核 8G 规格
+# instance_type = ""
+
+# 节点密码：至少 8 位，包含大写/小写/数字/特殊字符中的三类
+node_password = "Ack@Learn2026!"

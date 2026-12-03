@@ -1,0 +1,4 @@
+region_id = "cn-hangzhou"
+
+# 建议留空，让阿里云自动生成全局唯一名字
+# state_bucket_name = "my-unique-ack-state-bucket"
