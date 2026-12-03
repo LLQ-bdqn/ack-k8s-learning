@@ -4,6 +4,7 @@
 
 把之前的「本地手动 `terraform apply`」改造成金融机构常见的平台化交付方式：
 
+- **集群版本**：ACK 托管**基础版**（`cluster_spec = "ack.standard"`），不收集群管理费
 - **远程 state**：Terraform state 放在阿里云 OSS，不再存本地 `terraform.tfstate`
 - **Git 单一事实源**：基础设施代码、K8s 清单、Dockerfile 全部进 Git
 - **CI 流水线**：PR 触发 `terraform plan`；合并到 main 触发 `terraform apply`；应用代码变更触发镜像构建并推送到 GHCR
@@ -236,7 +237,8 @@ bash scripts/destroy.sh
 
 ## 8. 成本与注意
 
-- ACK Pro 控制面 `ack.pro.small`、ECS、NAT、公网 SLB 都按量计费
+- 集群用 ACK 基础版（`ack.standard`），不收集群管理费；但 ECS、NAT、公网 SLB 仍按量计费
+- 生产环境如需 Pro 版，把 `infra/main.tf` 的 `cluster_spec` 改成 `ack.pro.small`（会收 0.64 元/小时管理费）
 - OSS state bucket 费用极低，但不要忘记删
 - 生产环境应在 OSS backend 开启 `tablestore_table` 状态锁（配置已注释在 `infra/backend.tf`）
 - GitHub 私有仓库有 CI 分钟免费额度，公开仓库免费

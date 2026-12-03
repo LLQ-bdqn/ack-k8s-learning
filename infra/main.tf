@@ -26,7 +26,7 @@ resource "alicloud_vswitch" "this" {
 
 resource "alicloud_cs_managed_kubernetes" "this" {
   name         = var.cluster_name
-  cluster_spec = "ack.pro.small"
+  cluster_spec = "ack.standard"
   version      = var.kubernetes_version != "" ? var.kubernetes_version : null
 
   vswitch_ids     = alicloud_vswitch.this[*].id
